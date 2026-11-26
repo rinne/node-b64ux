@@ -103,7 +103,8 @@ function cmp(a, b) {
 		assert.throws(() => b64ux.decode('Zm9v!A'), /Bad b64u in index 4/);
 		assert.throws(() => b64ux.decode('Zm=v'), /Bad b64u in index 2/);
 		assert.throws(() => b64ux.decode('Zm9v', 'base64'), /Invalid format/);
-		assert.strictEqual(b64ux.decode('Zm9vY'), undefined); // impossible length
+		assert.throws(() => b64ux.decode('Zm9vY'), /Bad b64u length/);
+		assert.throws(() => b64ux.decode('Z', 'hex'), /Bad b64u length/);
 		assert.throws(() => b64ux.encode('abc', 'hex'), /Bad hexadecimal string/);
 		assert.throws(() => b64ux.encode('zz', 'hex'), /Bad hexadecimal string/);
 		assert.throws(() => b64ux.encode('foo', 'array'), /Format conflict/);

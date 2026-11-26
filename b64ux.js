@@ -173,7 +173,7 @@ function b64ud(s, format) {
 		r = append(r, (c0 << 2) | (c1 >> 4), ((c1 << 4) & 255) | (c2 >> 2))
 		break;
 	default:
-		return undefined;
+		throw new Error('Bad b64u length');
 	}
 	if (format === 'string') {
 		r = decodeUtf8(r);

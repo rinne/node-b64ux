@@ -41,12 +41,16 @@ Argument input is a string.
 Format can be omitted, in which case the output will default to 'string'.
 
 Allowed format values are 'string', 'hex', 'array', 'uint8array', and
-'int8arry'. Format 'string' returns the decoded data as a raw
+'int8array'. Format 'string' returns the decoded data as a raw
 string. Format 'hex' returns the decoded data as hexadecimal
 string. Formats 'array', 'uint8array', and 'int8array' return the
 decoded data as an Array, UInt8Array or Int8Array respectively. All
 array formats are arrays of integers in which each integer represents
 one output byte.
+
+Throws an error if the input contains characters outside the
+BASE64URL alphabet or if its length is impossible for BASE64URL
+(a multiple of four plus one).
 
 
 Author
