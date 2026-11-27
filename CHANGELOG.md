@@ -1,8 +1,8 @@
 Changelog
 =========
 
-Unreleased
-----------
+4.0.0
+-----
 
 ### Changed behaviour
 
